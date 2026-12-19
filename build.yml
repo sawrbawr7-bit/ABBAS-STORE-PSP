@@ -1,0 +1,24 @@
+name: Build ABBAS STORE PSP V2
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ "main", "master" ]
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    container: pspdev/pspdev:latest
+    steps:
+      - name: Checkout source
+        uses: actions/checkout@v4
+      - name: Build EBOOT.PBP
+        run: make clean && make
+      - name: Verify EBOOT
+        run: test -s EBOOT.PBP
+      - name: Upload EBOOT.PBP
+        uses: actions/upload-artifact@v4
+        with:
+          name: ABBAS-STORE-PSP-V2-EBOOT
+          path: EBOOT.PBP
+          if-no-files-found: error
